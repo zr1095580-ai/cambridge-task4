@@ -1,0 +1,15 @@
+import { Routes } from '@angular/router';
+import { HomeComponent } from './home/home.component';
+import { TrainingCentersComponent } from './training-centers/training-centers.component';
+import { TrainersComponent } from './trainers/trainers.component';
+import { NotFoundComponent } from './not-found/not-found.component';
+import { AdminShellComponent } from './admin/admin-shell.component';
+import { AdminDashboardComponent } from './admin/dashboard.component';
+import { ManageCentersComponent } from './admin/manage-centers.component';
+import { ManageTrainersComponent } from './admin/manage-trainers.component';
+import { CenterShellComponent } from './center/center-shell.component';
+import { CenterDashboardComponent } from './center/dashboard.component';
+import { ManageStudentsComponent } from './center/manage-students.component';
+import { ManageCoursesComponent } from './center/manage-courses.component';
+import { AssociatedTrainersComponent } from './center/associated-trainers.component';
+export const routes: Routes = [{path:'',component:HomeComponent,pathMatch:'full'},{path:'training-centers',component:TrainingCentersComponent},{path:'trainers',component:TrainersComponent},{path:'admin',component:AdminShellComponent,children:[{path:'',pathMatch:'full',component:AdminDashboardComponent},{path:'centers',component:ManageCentersComponent},{path:'trainers',component:ManageTrainersComponent},{path:'**',component:NotFoundComponent}]},{path:'center',component:CenterShellComponent,children:[{path:'',pathMatch:'full',component:CenterDashboardComponent},{path:'students',component:ManageStudentsComponent},{path:'courses',component:ManageCoursesComponent},{path:'trainers',component:AssociatedTrainersComponent},{path:'**',component:NotFoundComponent}]},{path:'**',component:NotFoundComponent}];
